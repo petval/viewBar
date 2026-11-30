@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "26.13.1",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "sc-im-viewbar",
+    "libraryId": "35110bb3-05fe-48a2-8687-bcb5165ad4ea",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "sc.im.viewbar",
+    "solutionShortDescription": "sc.im.viewbar description",
+    "skipFeatureDeployment": true,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "view-bar-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/viewBar/ViewBarApplicationCustomizer.js",
+          "manifest": "./src/extensions/viewBar/ViewBarApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ViewBarApplicationCustomizerStrings": "lib/extensions/viewBar/loc/{locale}.js"
+  }
+}
