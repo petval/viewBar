@@ -14,7 +14,7 @@ lib-commonjs
 lib-esm
 jest-output
 release
-solution
+solution/debug
 temp
 .heft
 
