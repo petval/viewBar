@@ -4,6 +4,6 @@
         Title="ViewBar"
         Location="ClientSideExtension.ApplicationCustomizer"
         ClientSideComponentId="98ac77d7-bf4f-4452-9329-9490fbebf26b"
-        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+        ClientSideComponentProperties="{}">
     </CustomAction>
 </Elements>

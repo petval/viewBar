@@ -1,77 +1,41 @@
 # sc-im-viewbar
 
-## Summary
+SharePoint Framework (**SPFx 1.24.2**, **Heft**, **React 18.3.1**, **Fluent UI v9**, **PnPjs v4**) Application Customizer that adds a fast, host-themed view bar with lazy-loaded item counts (`0`–`99` and `100+`) to SharePoint Online lists and document libraries.
 
-Short summary on functionality and used technologies.
+## Phase 1 Capabilities
 
-[picture of the solution in action, if possible]
+- **Instant View Rendering**: Detects eligible list/library views synchronously from `Constants` and renders public view pills immediately below the Command Bar row and above the List Title / native View Switcher row.
+- **Hidden Views for Privileged Users**: Excludes personal and internal SharePoint plumbing views while exposing non-system `Hidden` views (marked with a dashed border and `EyeOffRegular` icon) to Site Collection Admins and configured `privilegedGroups`.
+- **Subfolder Preservation**: Preserves the active Document Library subfolder (`?id=...`) when clicking non-recursive views (`Scope` other than `Recursive` / `RecursiveAll`).
+- **Two-Row Wrapped Layout + Vertical Scroll**: Wraps pills naturally across up to 2 rows and scrolls vertically when a list has more views.
+- **Lazy ID-Only Item Counts**: Fetches up to 100 items per view (`<ViewFields><FieldRef Name="ID"/></ViewFields>`, `<RowLimit Paged="TRUE">100</RowLimit>`) with `<OrderBy>` / `<GroupBy>` stripped from `<Query>`, throttled to 4 parallel requests with `AbortController` cancellation on navigation.
+- **Localization**: Ships `en-US` ([en-us.js](./src/extensions/viewBar/loc/en-us.js)) and `de-CH` ([de-ch.js](./src/extensions/viewBar/loc/de-ch.js)).
 
-## Used SharePoint Framework Version
+## Configuration (`Constants.ts` & Customizer Properties)
 
-![version](https://img.shields.io/badge/version-1.24.2-green.svg)
+Edit static targeting rules directly in [`src/extensions/viewBar/constants/Constants.ts`](./src/extensions/viewBar/constants/Constants.ts) for zero-latency evaluation without extra REST calls:
 
-## Applies to
+- `ALLOWED_LIST_URL_PREFIXES`: defaults to `['sc']` (case-insensitive internal list/library URL segment prefix).
+- `INCLUDED_LIST_NAMES` / `EXCLUDED_LIST_NAMES`: explicit per-list overrides (`EXCLUDED_LIST_NAMES` takes precedence).
+- `PRIVILEGED_SP_GROUPS`: SharePoint group titles or login names permitted to see `Hidden` views alongside Site Collection Admins.
 
-- [SharePoint Framework](https://aka.ms/spfx)
-- [Microsoft 365 tenant](https://docs.microsoft.com/sharepoint/dev/spfx/set-up-your-developer-tenant)
+Optional runtime properties (`IViewBarApplicationCustomizerProperties`) can also be passed via custom action properties or [`config/serve.json`](./config/serve.json) (`"allowAllLists": true` is enabled in `serve.json` for local testing).
 
-> Get your own free development tenant by subscribing to [Microsoft 365 developer program](http://aka.ms/o365devprogram)
+## Build, Test & Debug
 
-## Prerequisites
+- **Prerequisites**: Node.js 26 LTS (`>=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0`)
+- **Local debugging**: Update `pageUrl` in [`config/serve.json`](./config/serve.json) to a real SharePoint list/library URL, trust the dev cert if needed (`npm exec -- heft trust-dev-cert`), and run:
+  ```powershell
+  npm start
+  ```
+- **Production build, Jest tests & `.sppkg` packaging**:
+  ```powershell
+  npm run build
+  ```
+  Outputs `sharepoint/solution/sc-im-viewbar.sppkg`.
 
-> Any special pre-requisites?
+## Agent Customizations
 
-## Solution
-
-| Solution    | Author(s)                                               |
-| ----------- | ------------------------------------------------------- |
-| folder name | Author details (name, company, twitter alias with link) |
-
-## Version history
-
-| Version | Date             | Comments        |
-| ------- | ---------------- | --------------- |
-| 1.1     | March 10, 2021   | Update comment  |
-| 1.0     | January 29, 2021 | Initial release |
-
-## Disclaimer
-
-**THIS CODE IS PROVIDED _AS IS_ WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**
-
----
-
-## Minimal Path to Awesome
-
-- Clone this repository
-- Ensure that you are at the solution folder
-- in the command-line run:
-  - `npm install -g @rushstack/heft`
-  - `npm install`
-  - `heft start`
-
-> Include any additional steps as needed.
-
-Other build commands can be listed using `heft --help`.
-
-## Features
-
-Description of the extension that expands upon high-level summary above.
-
-This extension illustrates the following concepts:
-
-- topic 1
-- topic 2
-- topic 3
-
-> Notice that better pictures and documentation will increase the sample usage and the value you are providing for others. Thanks for your submissions advance.
-
-> Share your web part with others through Microsoft 365 Patterns and Practices program to get visibility and exposure. More details on the community, open-source projects and other activities from http://aka.ms/m365pnp.
-
-## References
-
-- [Getting started with SharePoint Framework](https://docs.microsoft.com/sharepoint/dev/spfx/set-up-your-developer-tenant)
-- [Building for Microsoft teams](https://docs.microsoft.com/sharepoint/dev/spfx/build-for-teams-overview)
-- [Use Microsoft Graph in your solution](https://docs.microsoft.com/sharepoint/dev/spfx/web-parts/get-started/using-microsoft-graph-apis)
-- [Publish SharePoint Framework applications to the Marketplace](https://docs.microsoft.com/sharepoint/dev/spfx/publish-to-marketplace-overview)
-- [Microsoft 365 Patterns and Practices](https://aka.ms/m365pnp) - Guidance, tooling, samples and open-source controls for your Microsoft 365 development
-- [Heft Documentation](https://heft.rushstack.io/)
+- [`.agents/skills.json`](./.agents/skills.json) registers workspace skills located in [`skills/`](./skills/).
+- [`skills/spfx/SKILL.md`](./skills/spfx/SKILL.md) provides SPFx scaffolding, Heft build, Fluent UI v9, PnPjs, and Copilot UX component workflows.
+- [`AGENTS.md`](./AGENTS.md) defines repository-level agent rules and conventions.

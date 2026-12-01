@@ -3,7 +3,7 @@
   "solution": {
     "name": "sc-im-viewbar-client-side-solution",
     "id": "35110bb3-05fe-48a2-8687-bcb5165ad4ea",
-    "version": "1.0.0.0",
+    "version": "1.0.0.1",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -31,10 +31,7 @@
         "id": "7dbe0572-6c7f-4150-97fc-fda028842f8f",
         "version": "1.0.0.0",
         "assets": {
-          "elementManifests": [
-            "elements.xml",
-            "ClientSideInstance.xml"
-          ]
+          "elementManifests": ["elements.xml", "ClientSideInstance.xml"]
         }
       }
     ]

@@ -4,23 +4,23 @@
   "https": true,
   "serveConfigurations": {
     "default": {
-      "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
+      "pageUrl": "https://{tenantDomain}/Lists/Ordinace/AllItems.aspx",
       "customActions": {
         "98ac77d7-bf4f-4452-9329-9490fbebf26b": {
           "location": "ClientSideExtension.ApplicationCustomizer",
           "properties": {
-            "testMessage": "Test message"
+            "allowAllLists": true
           }
         }
       }
     },
     "viewBar": {
-      "pageUrl": "https://{tenantDomain}/SitePages/myPage.aspx",
+      "pageUrl": "https://{tenantDomain}/Lists/Ordinace/AllItems.aspx",
       "customActions": {
         "98ac77d7-bf4f-4452-9329-9490fbebf26b": {
           "location": "ClientSideExtension.ApplicationCustomizer",
           "properties": {
-            "testMessage": "Test message"
+            "allowAllLists": true
           }
         }
       }
