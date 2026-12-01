@@ -15,17 +15,28 @@ lib-esm
 jest-output
 release
 solution
+# sharepoint/solution/*.sppkg
 temp
-*.sppkg
+# *.sppkg
 .heft
 
 # Coverage directory used by tools like istanbul
 coverage
 
-# OSX
-.DS_Store
+# Environment & local secrets
+.env
+.env.*
+!.env.example
 
-# Visual Studio files
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
 .ntvs_analysis.dat
 .vs
 bin
